@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart • Magizhini Homemade Cookies</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --border: #e0c8b5;
+      --text: #372c23;
+      --muted: #6b5b4d;
+      --accent: #d96b5c;
+      --accent2: #c98f66;
+      --shadow: rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #fff8f0 0%, #e7d5c8 65%);
+      color: var(--text);
+    }
+
+    header {
+      padding: 28px 16px 10px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 10px auto 0;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .page-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .page-actions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .page-actions a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
+    }
+
+    .cart-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 22px var(--shadow);
+    }
+
+    .cart-card h2 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+
+    .cart-empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+    }
+
+    .cart-table th,
+    .cart-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #ebddd0;
+    }
+
+    .cart-table th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .cart-table td {
+      font-size: 0.98rem;
+    }
+
+    .cart-table td.actions {
+      text-align: right;
+      width: 1px;
+      white-space: nowrap;
+    }
+
+    .cart-table button {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .cart-table button:hover {
+      background: rgba(217, 107, 92, 0.15);
+    }
+
+    .summary {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 14px;
+      border-radius: 14px;
+      background: rgba(217, 107, 92, 0.08);
+      border: 1px dashed rgba(201, 143, 102, 0.25);
+    }
+
+    .summary strong {
+      font-size: 1.3rem;
+    }
+
+    .summary small {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .summary button {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .summary button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .customer-details {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px dashed rgba(201, 143, 102, 0.35);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .customer-details h3 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .customer-details .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .customer-details label {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .customer-details input[type="text"],
+    .customer-details input[type="tel"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(224, 200, 181, 0.9);
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    .payment-options {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .payment-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .customer-details button {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .customer-details button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .upi-info {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px dashed rgba(217, 107, 92, 0.35);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .upi-info p {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .upi-info img {
+      display: block;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(224, 200, 181, 0.9);
+      background: white;
+    }
+
+    .upi-info .upi-id {
+      font-weight: 600;
+    }
+
+    .upi-info button {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .upi-info button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: rgba(38, 60, 51, 0.92);
+      color: #f6f5f0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 760px) {
+      .cart-table th:nth-child(2),
+      .cart-table td:nth-child(2) {
+        display: none;
+      }
+
+      .cart-table td.actions {
+        text-align: left;
+      }
+
+      .summary {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .summary button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 20px 12px 8px;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      header p {
+        font-size: 0.9rem;
+      }
+
+      .page-actions {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .page-actions a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+
+      main {
+        padding: 0 12px;
+      }
+
+      .cart-card {
+        padding: 16px;
+      }
+
+      .cart-card h2 {
+        font-size: 1.4rem;
+      }
+
+      .cart-table th,
+      .cart-table td {
+        padding: 8px 6px;
+        font-size: 0.9rem;
+      }
+
+      .summary {
+        padding: 14px 10px;
+        gap: 10px;
+      }
+
+      .summary strong {
+        font-size: 1.1rem;
+      }
+
+      .customer-details {
+        padding: 14px;
+        margin-top: 20px;
+      }
+
+      .customer-details h3 {
+        font-size: 1.1rem;
+      }
+
+      .customer-details input[type="text"],
+      .customer-details input[type="tel"],
+      .customer-details textarea {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+      }
+
+      .payment-options {
+        gap: 10px;
+      }
+
+      .upi-info {
+        padding: 12px;
+      }
+
+      .upi-info img {
+        width: 180px;
+        height: 180px;
+      }
+
+      .customer-details button,
+      .upi-info button {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+        min-height: 44px;
+      }
+
+      .toast {
+        bottom: 10px;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Selection</h1>
+    <p>Review the items you've chosen and see the total amount in ₹.</p>
+    <div class="page-actions">
+      <a href="menu.html">← Back to Menu</a>
+      <a href="index.html">🏠 Home</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="cart-card" id="cartCard">
+      <h2>Shopping Cart</h2>
+      <div id="cartContent"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const cartKey = 'magizhiniCart_v1';
+
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(cartKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+    }
+
+    function formatINR(value) {
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(value);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(toast._timer);
+      toast._timer = window.setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1800);
+    }
+
+    function saveOrderDetails(order) {
+      localStorage.setItem('magizhiniOrder_v1', JSON.stringify(order));
+    }
+
+    function getOrderDetails() {
+      try {
+        const raw = localStorage.getItem('magizhiniOrder_v1');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function validateCustomerDetails(name, phone, address) {
+      if (!name.trim()) return 'Please enter your name.';
+      if (!/^\d{10}$/.test(phone.trim())) return 'Please enter a valid 10-digit phone number.';
+      if (!address.trim()) return 'Please enter your delivery address.';
+      return '';
+    }
+
+    const upiId = 'nirmalchennai78@okicici';
+
+    // Replace this URL with your own logo/image for the center of the QR code
+    const qrLogoUrl = 'https://your-site.com/path/to/logo.png';
+
+    function getUpiQrUrl() {
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=Magizhini+Homemade+Cookies`;
+      return `https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=${encodeURIComponent(upiUri)}`;
+    }
+
+    function generateQrWithLogo(qrUrl, logoUrl, callback) {
+      const qrImg = new Image();
+      qrImg.crossOrigin = 'anonymous';
+      qrImg.onload = () => {
+        const canvas = document.createElement('canvas');
+        const size = 220;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(qrImg, 0, 0, size, size);
+
+        if (logoUrl) {
+          const logoImg = new Image();
+          logoImg.crossOrigin = 'anonymous';
+          logoImg.onload = () => {
+            const logoSize = Math.round(size * 0.22);
+            const x = (size - logoSize) / 2;
+            const y = (size - logoSize) / 2;
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.fillRect(x - 8, y - 8, logoSize + 16, logoSize + 16);
+            ctx.drawImage(logoImg, x, y, logoSize, logoSize);
+            callback(canvas.toDataURL('image/png'));
+          };
+          logoImg.onerror = () => {
+            callback(canvas.toDataURL('image/png'));
+          };
+          logoImg.src = logoUrl;
+        } else {
+          callback(canvas.toDataURL('image/png'));
+        }
+      };
+      qrImg.onerror = () => callback('');
+      qrImg.src = qrUrl;
+    }
+
+    function updateUpiQr(paymentType) {
+      const qrContainer = document.getElementById('upiQr');
+      const qrImg = document.getElementById('upiQrImg');
+      const upiText = document.getElementById('upiId');
+      if (!qrContainer || !qrImg || !upiText) return;
+
+      if (paymentType === 'upi' || paymentType === 'gpay') {
+        qrContainer.hidden = false;
+        qrImg.src = 'Screenshot 2026-03-16 121929.png';
+        upiText.textContent = upiId;
+        generateQrWithLogo(getUpiQrUrl(), qrLogoUrl, (dataUrl) => {
+          if (dataUrl) qrImg.src = dataUrl;
+        });
+      } else {
+        qrContainer.hidden = true;
+      }
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          resolve();
+        } catch (err) {
+          reject(err);
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      });
+    }
+
+    function showPaymentInfo(paymentType) {
+      updateUpiQr(paymentType);
+      if (paymentType === 'upi' || paymentType === 'gpay') {
+        showToast('UPI selected: scan the QR code or copy the UPI ID to pay.');
+      } else {
+        showToast('Cash selected: pay when your order arrives.');
+      }
+    }
+
+    function buildOrderEmailBody(cart, order) {
+      const lines = [];
+      lines.push('=== NEW COOKIE ORDER RECEIVED ===');
+      lines.push('');
+      lines.push('Order Details:');
+      lines.push('--------------');
+
+      if (order) {
+        lines.push(`Customer Name: ${order.name || 'N/A'}`);
+        lines.push(`Phone: ${order.phone || 'N/A'}`);
+        lines.push(`Address: ${order.address || 'N/A'}`);
+        lines.push(`Payment Type: ${order.paymentType || 'N/A'}`);
+        lines.push(`Order Total: ₹${order.total || 0}`);
+        lines.push(`Placed At: ${order.placedAt ? new Date(order.placedAt).toLocaleString() : 'N/A'}`);
+      } else {
+        lines.push('No order details available.');
+      }
+
+      lines.push('');
+      lines.push('Items Ordered:');
+      lines.push('--------------');
+
+      const keys = Object.keys(cart || {});
+      if (!keys.length) {
+        lines.push('  No items in cart.');
+      } else {
+        keys.forEach((key, index) => {
+          const item = cart[key];
+          const lineTotal = item.price * item.quantity;
+          lines.push(`${index + 1}. ${item.name}`);
+          lines.push(`   Quantity: ${item.quantity}`);
+          lines.push(`   Price per unit: ₹${item.price}`);
+          lines.push(`   Subtotal: ₹${lineTotal}`);
+          lines.push('');
+        });
+
+        const total = keys.reduce((sum, k) => sum + cart[k].price * cart[k].quantity, 0);
+        lines.push(`Grand Total: ₹${total}`);
+      }
+
+      lines.push('');
+      lines.push('Please process this order promptly.');
+      lines.push('Thank you!');
+      lines.push('');
+      lines.push('--- Generated by Magizhini Homemade Cookies Website ---');
+
+      return encodeURIComponent(lines.join('\n'));
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const cartKeys = Object.keys(cart);
+      const container = document.getElementById('cartContent');
+
+      if (!cartKeys.length) {
+        container.innerHTML = `
+          <div class="cart-empty">
+            Your cart is empty. Add items from the menu and they will appear here.
+          </div>
+        `;
+        return;
+      }
+
+      const rows = cartKeys
+        .map((key) => {
+          const item = cart[key];
+          const lineTotal = item.price * item.quantity;
+
+          return `
+            <tr data-key="${key}">
+              <td>${item.name}</td>
+              <td>${formatINR(item.price)}</td>
+              <td>${item.quantity}</td>
+              <td>${formatINR(lineTotal)}</td>
+              <td class="actions">
+                <button type="button" data-action="decrease" aria-label="Decrease quantity">−</button>
+                <button type="button" data-action="increase" aria-label="Increase quantity">＋</button>
+                <button type="button" data-action="remove" aria-label="Remove item">✕</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const total = cartKeys.reduce((sum, key) => {
+        const item = cart[key];
+        return sum + item.price * item.quantity;
+      }, 0);
+
+      container.innerHTML = `
+        <table class="cart-table" aria-label="Selected items">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th class="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+        <div class="summary">
+          <div>
+            <strong>Total Amount</strong>
+            <small>All prices are in ₹ (Indian Rupees)</small>
+          </div>
+          <div>
+            <strong>${formatINR(total)}</strong>
+          </div>
+          <button type="button" id="clearCart">Clear Cart</button>
+        </div>
+        <section class="customer-details">
+          <h3>Customer Details</h3>
+          <div class="field">
+            <label for="customerName">Name</label>
+            <input id="customerName" name="customerName" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="customerPhone">Phone</label>
+            <input id="customerPhone" name="customerPhone" type="tel" placeholder="10-digit number" pattern="\\d{10}" required />
+          </div>
+          <div class="field">
+            <label for="customerAddress">Address</label>
+            <textarea id="customerAddress" name="customerAddress" rows="3" placeholder="Delivery address" required></textarea>
+          </div>
+          <div class="field">
+            <span>Payment type</span>
+            <div class="payment-options">
+              <label><input type="radio" name="paymentType" value="cash" checked /> Cash</label>
+              <label><input type="radio" name="paymentType" value="upi" /> UPI</label>
+            </div>
+          </div>
+          <div class="upi-info" id="upiQr" hidden>
+            <p><strong>Scan to pay (UPI):</strong></p>
+            <img src="" alt="UPI QR code" id="upiQrImg" width="200" height="200" />
+            <p class="upi-id">UPI ID: <span id="upiId">nirmalchennai78@okicici</span></p>
+            <button type="button" id="copyUpi">Copy UPI ID</button>
+          </div>
+          <button type="button" id="placeOrder">Place Order</button>
+          <button type="button" id="emailOrder">Email Order to Owner</button>
+        </section>
+      `;
+
+      const table = container.querySelector('.cart-table');
+
+      table.addEventListener('click', (event) => {
+        const action = event.target.closest('button')?.dataset.action;
+        if (!action) return;
+
+        const row = event.target.closest('tr');
+        const key = row?.dataset.key;
+        if (!key) return;
+
+        const existing = getCart();
+        const item = existing[key];
+        if (!item) return;
+
+        if (action === 'decrease') {
+          item.quantity = Math.max(1, item.quantity - 1);
+          existing[key] = item;
+          saveCart(existing);
+          renderCart();
+          showToast(`${item.name} quantity updated to ${item.quantity}`);
+          return;
+        }
+
+        if (action === 'increase') {
+          item.quantity = Math.min(99, item.quantity + 1);
+          existing[key] = item;
+          saveCart(existing);
+          renderCart();
+          showToast(`${item.name} quantity updated to ${item.quantity}`);
+          return;
+        }
+
+        if (action === 'remove') {
+          delete existing[key];
+          saveCart(existing);
+          renderCart();
+          showToast(`${item.name} removed from cart`);
+          return;
+        }
+      });
+
+      const clearButton = document.getElementById('clearCart');
+      clearButton.addEventListener('click', () => {
+        saveCart({});
+        renderCart();
+        showToast('Cart cleared');
+      });
+
+      const nameInput = document.getElementById('customerName');
+      const phoneInput = document.getElementById('customerPhone');
+      const addressInput = document.getElementById('customerAddress');
+      const placeOrderBtn = document.getElementById('placeOrder');
+      const emailOrderBtn = document.getElementById('emailOrder');
+
+      if (nameInput && phoneInput && addressInput && placeOrderBtn) {
+        const saved = getOrderDetails();
+        if (saved) {
+          nameInput.value = saved.name || '';
+          phoneInput.value = saved.phone || '';
+          addressInput.value = saved.address || '';
+          const savedPayment = saved.paymentType || 'cash';
+          const radio = document.querySelector(`input[name="paymentType"][value="${savedPayment}"]`);
+          if (radio) radio.checked = true;
+          updateUpiQr(savedPayment);
+
+          const paymentRadios = document.querySelectorAll('input[name="paymentType"]');
+          paymentRadios.forEach((r) => {
+            r.addEventListener('change', () => updateUpiQr(r.value));
+          });
+        }
+
+        placeOrderBtn.addEventListener('click', () => {
+          const name = nameInput.value;
+          const phone = phoneInput.value;
+          const address = addressInput.value;
+          const paymentType = document.querySelector('input[name="paymentType"]:checked')?.value || 'cash';
+
+          const validationError = validateCustomerDetails(name, phone, address);
+          if (validationError) {
+            showToast(validationError);
+            return;
+          }
+
+          saveOrderDetails({
+            name,
+            phone,
+            address,
+            paymentType,
+            total,
+            placedAt: new Date().toISOString(),
+          });
+
+          saveCart({});
+          renderCart();
+          showToast(`Order placed! We'll contact you at ${phone}.`);
+        });
+
+        const copyUpiBtn = document.getElementById('copyUpi');
+        if (copyUpiBtn) {
+          copyUpiBtn.addEventListener('click', () => {
+            copyToClipboard(upiId)
+              .then(() => showToast('UPI ID copied to clipboard'))
+              .catch(() => showToast('Unable to copy UPI ID'));
+          });
+        }
+
+        if (emailOrderBtn) {
+          emailOrderBtn.addEventListener('click', () => {
+            const cartContents = getCart();
+            const orderDetails = getOrderDetails();
+            const subject = encodeURIComponent('New Cookie Order');
+            const body = buildOrderEmailBody(cartContents, orderDetails);
+            const ownerEmail = 'nirmalchennai78@gmail.com';
+            window.location.href = `mailto:${ownerEmail}?subject=${subject}&body=${body}`;
+          });
+        }
+      }
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

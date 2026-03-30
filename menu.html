@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magizhini Homemade Cookies • Menu</title>
+  <style>
+    :root {
+      --bg: #fff8f0;
+      --card: #ffffff;
+      --border: #f2d2bd;
+      --text: #3d2b20;
+      --muted: #6b5b4d;
+      --accent: #d96b5c;
+      --accent-2: #c98f66;
+      --shadow: rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #fff8f0 0%, #e7d5c8 70%);
+      color: var(--text);
+    }
+
+    header {
+      padding: 28px 16px 12px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 8px auto 0;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .page-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .page-actions a {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .page-actions a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto 24px;
+      padding: 0 16px;
+      max-width: 980px;
+    }
+
+    .tab {
+      border: 2px solid rgba(217, 107, 92, 0.4);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover {
+      background: rgba(217, 107, 92, 0.12);
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 22px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 80px;
+      width: 80px;
+      background: radial-gradient(circle at top left, rgba(217, 107, 92, 0.35), transparent 60%);
+      pointer-events: none;
+    }
+
+    .menu-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 80px;
+      width: 80px;
+      background: radial-gradient(circle at bottom right, rgba(201, 143, 102, 0.35), transparent 60%);
+      pointer-events: none;
+    }
+
+    .menu-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .menu-card .price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .menu-card .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .quantity {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e2d5cc;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #faf3ee;
+    }
+
+    .quantity button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: white;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+      transition: transform 0.1s ease;
+    }
+
+    .quantity button:active {
+      transform: scale(0.95);
+    }
+
+    .quantity span {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .add-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .add-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .add-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: rgba(38, 60, 51, 0.92);
+      color: #f6f5f0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.9rem;
+      }
+
+      .menu-card {
+        padding: 16px;
+      }
+
+      .menu-card h2 {
+        font-size: 1.15rem;
+      }
+
+      .page-actions a {
+        font-size: 0.95rem;
+        padding: 10px 14px;
+      }
+
+      .tabs {
+        gap: 8px;
+        padding: 0 12px;
+      }
+
+      .tab {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .quantity button {
+        width: 28px;
+        height: 28px;
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      .add-btn {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        min-height: 44px;
+      }
+
+      .toast {
+        bottom: 10px;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Magizhini Homemade Cookies</h1>
+    <p>Choose your favourites, adjust quantities, and review your selection on the cart page.</p>
+    <div class="page-actions">
+      <a href="index.html">🏠 Home</a>
+      <a href="cart.html">🛒 View Cart</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" id="categoryTabs" aria-label="Menu categories"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const categories = [
+      { id: 'health', label: 'Health Cookies' },
+      { id: 'cookies', label: 'Cookies biscuits ' },
+      { id: 'kids', label: 'Kids Cookies' },
+      { id: 'diabetes', label: 'Diabetes Cookies' },
+      { id: 'brownies', label: 'Brownies' },
+      { id: 'cupcake', label: 'cupcake'},
+      { id: 'millet', label: 'millet biscuits' },
+    ];
+
+    const products = [
+      // Health Cookies
+      { id: 'sweet-potato', name: 'Sweet Potato Cookies', price: 80, category: 'health' },
+      { id: 'dry-fruit', name: 'Dry Fruit Cookies', price: 90, category: 'health' },
+      { id: 'banana', name: 'Banana Cookies', price: 90, category: 'health' },
+      { id: 'beetroot', name: 'Beetroot Cookies', price: 70, category: 'health' },
+      { id: 'palak', name: 'Palak Cookies', price: 60, category: 'health' },
+      { id: 'apple', name: 'Apple Cookies', price: 80, category: 'health' },
+      { id: 'pineapple', name: 'Pineapple Cookies', price: 80, category: 'health' },
+      { id: 'pomegranate', name: 'Pomegranate Cookies', price: 70, category: 'health' },
+      { id: 'fig', name: 'Fig Cookies', price: 90, category: 'health' },
+      { id: 'jeera', name: 'Jeera Cookies', price: 60, category: 'health' },
+      { id: 'gova', name: 'Gova Cookies', price: 70, category: 'health' },
+      { id: 'strawberry', name: 'Strawberry Cookies', price: 80, category: 'health' },
+      { id: 'avocado', name: 'Avocado Cookies', price: 100, category: 'health' },
+      { id: 'kiwi', name: 'Kiwi Cookies', price: 100, category: 'health' },
+      { id: 'carrot', name: 'Carrot Cookies', price: 70, category: 'health' },
+      { id: 'pumpkin', name: 'Pumpkin Cookies', price: 70, category: 'health' },
+      { id: 'papaya', name: 'Papaya Cookies', price: 70, category: 'health' },
+      { id: 'cornflake', name: 'Cornflake Cookies', price: 70, category: 'health' },
+      { id: 'kudhirai-vaali', name: 'Kudhirai Vaali Cookies', price: 90, category: 'health' },
+      { id: 'amla', name: 'Amla Cookies', price: 90, category: 'health' },
+      { id: 'aavarambu', name: 'Aavarambu Cookies', price: 90, category: 'health' },
+
+      // Kids Cookies
+      { id: 'teething-biscuit', name: 'Teething Biscuit', price: 70, category: 'kids' },
+      { id: 'iron-rich', name: 'Iron Rich Cookies', price: 80, category: 'kids' },
+      { id: 'dairy-free', name: 'Dairy Free Cookies', price: 60, category: 'kids' },
+      { id: 'fruit-based', name: 'Fruit Based Cookies', price: 90, category: 'kids' },
+      { id: 'vegetables', name: 'Vegetables Cookies', price: 60, category: 'kids' },
+      { id: 'protein', name: 'Protein Cookies', price: 70, category: 'kids' },
+      { id: 'tiny-tummy', name: 'Tiny Tummy Cookies', price: 100, category: 'kids' },
+      { id: 'apple-hug', name: 'Apple Hug Cookies', price: 80, category: 'kids' },
+      { id: 'carrot-crunchers', name: 'Carrot Crunchers Cookies', price: 60, category: 'kids' },
+      { id: 'chiccharm', name: 'Chiccharm Cookies', price: 90, category: 'kids' },
+      { id: 'berry-boost', name: 'Berry Boost Bakes Cookies', price: 90, category: 'kids' },
+      { id: 'mint', name: 'Mint Cookies', price: 60, category: 'kids' },
+      { id: 'cowboy', name: 'Cowboy Cookies', price: 80, category: 'kids' },
+      { id: 'brownie-cookies', name: 'Brownie Cookies', price: 70, category: 'kids' },
+
+      // Diabetes Cookies
+      { id: 'almond-delight', name: 'Almond Delight Cookies', price: 90, category: 'diabetes' },
+      { id: 'sugar-free-choco-chip', name: 'Sugar Free Chocolate Chip Cookies', price: 100, category: 'diabetes' },
+      { id: 'cinnamon-swirl', name: 'Cinnamon Swirl Cookies', price: 80, category: 'diabetes' },
+      { id: 'coconut-dasis', name: 'Coconut Dasis Cookies', price: 80, category: 'diabetes' },
+      { id: 'oat-raison-bliss', name: 'Oatmeal Raisin Bliss Cookies', price: 90, category: 'diabetes' },
+      { id: 'dark-choco-dream', name: 'Dark Chocolate Dream Cookies', price: 100, category: 'diabetes' },
+      { id: 'lemon-zest', name: 'Lemon Zest Cookies', price: 60, category: 'diabetes' },
+      { id: 'ginger-snap', name: 'Ginger Snap Cookies', price: 60, category: 'diabetes' },
+      { id: 'peanut-butter-pleasure', name: 'Peanut Butter Pleasure Cookies', price: 90, category: 'diabetes' },
+      { id: 'cranberry-crunch', name: 'Cranberry Crunch Cookies', price: 90, category: 'diabetes' },
+      { id: 'pumpkin-spice', name: 'Pumpkin Spice Cookies', price: 80, category: 'diabetes' },
+      { id: 'maple-walnut', name: 'Maple Walnut Cookies', price: 90, category: 'diabetes' },
+      { id: 'carrot-cake', name: 'Carrot Cake Cookies', price: 80, category: 'diabetes' },
+      { id: 'apple-cinnamon', name: 'Apple Cinnamon Cookies', price: 90, category: 'diabetes' },
+      { id: 'pecan-pie', name: 'Pecan Pie Cookies', price: 90, category: 'diabetes' },
+      { id: 'low-carb-lemon', name: 'Low-Carb Lemon Cookies', price: 80, category: 'diabetes' },
+      { id: 'sugarless-snickerdoodle', name: 'Sugarless Snickerdoodle Cookies', price: 90, category: 'diabetes' },
+      { id: 'chia-seed-delight', name: 'Chia Seed Delight Cookies', price: 80, category: 'diabetes' },
+      { id: 'avocado-choco-chip', name: 'Avocado Chocolate Chip Cookies', price: 100, category: 'diabetes' },
+      { id: 'raspberry-oatmeal', name: 'Raspberry Oatmeal Cookies', price: 100, category: 'diabetes' },
+      { id: 'coconut-macaron', name: 'Coconut Macaroon Cookies', price: 100, category: 'diabetes' },
+      { id: 'walnut-wonder', name: 'Walnut Wonder Cookies', price: 90, category: 'diabetes' },
+      { id: 'cinnamon-apple-oat', name: 'Cinnamon Apple Oat Cookies', price: 100, category: 'diabetes' },
+      { id: 'keto-crunch', name: 'Keto Crunch Cookies', price: 90, category: 'diabetes' },
+      { id: 'diabetic-delight', name: 'Diabetic Delight Cookies', price: 100, category: 'diabetes' },
+      { id: 'fruit-nut-fusion', name: 'Fruit & Nut Fusion Cookies', price: 100, category: 'diabetes' },
+      { id: 'spiced-pear', name: 'Spiced Pear Cookies', price: 90, category: 'diabetes' },
+      { id: 'chocolate-chia', name: 'Chocolate Chia Cookies', price: 90, category: 'diabetes' },
+      { id: 'banana-nut', name: 'Banana Nut Cookies', price: 90, category: 'diabetes' },
+      { id: 'gluten-free-ginger', name: 'Gluten-Free Ginger Cookies', price: 90, category: 'diabetes' },
+
+      // Brownies
+      { id: 'double-chocolate', name: 'Double Chocolate Brownies', price: 160, category: 'brownies' },
+      { id: 'peanut-butter', name: 'Peanut Butter Brownies', price: 150, category: 'brownies' },
+      { id: 'espresso', name: 'Espresso Brownies', price: 150, category: 'brownies' },
+      { id: 'vegan', name: 'Vegan Brownies', price: 160, category: 'brownies' },
+      { id: 'gluten-free', name: 'Gluten-Free Brownies', price: 160, category: 'brownies' },
+      { id: 'chocolate-chips', name: 'Chocolate Chips Brownies', price: 160, category: 'brownies' },
+      { id: 'white-chocolate', name: 'White Chocolate Brownies', price: 170, category: 'brownies' },
+      { id: 'triple-chocolate', name: 'Triple Chocolate Dripped Brownies', price: 170, category: 'brownies' },
+      { id: 'nuts-brownies', name: 'Nuts Brownies', price: 170, category: 'brownies' },
+      { id: 'biscoff', name: 'Biscoff Brownies', price: 180, category: 'brownies' },
+      { id: 'lava', name: 'Lava Brownies', price: 160, category: 'brownies' },
+      { id: 'kitkat', name: 'KitKat Brownies', price: 170, category: 'brownies' },
+      { id: 'banana-walnut', name: 'Banana Walnut Brownies', price: 170, category: 'brownies' },
+      { id: 'ragi-banana', name: 'Ragi Banana Brownies', price: 170, category: 'brownies' },
+      { id: 'wheat', name: 'Wheat Brownies', price: 170, category: 'brownies' },
+      { id: 'sweet-potato-brownie', name: 'Sweet Potato Brownies', price: 160, category: 'brownies' },
+      { id: 'karunai-kizhangu', name: 'Karunai Kizhangu Brownies', price: 160, category: 'brownies' },
+      { id: 'pumpkin-brownie', name: 'Pumpkin Brownies', price: 160, category: 'brownies' },
+      { id: 'variety-cookies', name: 'Variety Cookies Brownies', price: 160, category: 'brownies' },
+      { id: 'variety-chocolate', name: 'Variety Chocolate Brownies', price: 170, category: 'brownies' },
+      { id: 'fudgy', name: 'fudgy Brownies', price: 120, category: 'brownies' },
+      { id: 'cakey', name: 'cakey Brownies', price: 120, category: 'brownies' },
+      { id: 'chewy', name: 'chewy Brownies', price: 120, category: 'brownies' },
+      { id: 'walnutes', name: 'walnutes Brownies', price: 150, category: 'brownies' },
+      { id: 'pecan', name: 'pecan Brownies', price: 150, category: 'brownies' },
+      { id: 'nutella', name: 'nutella Brownies', price: 150, category: 'brownies' },
+      { id: 'raspberry', name: 'raspberry Brownies', price: 200, category: 'brownies' },
+      { id: 'cherry', name: 'cherry Brownies', price: 200, category: 'brownies' },
+      { id: 'caremel', name: 'caremel Brownies', price: 200, category: 'brownies' },
+       
+      // cupcake
+      { id: 'red valuet', name: 'red valuet cupcake', price: 12, category: 'cupcake' },
+      { id: 'vannila', name: 'vannila cupcake ', price: 10, category: 'cupcake' },
+      { id: 'strwberry', name: 'strwberry cupcake', price: 10, category: 'cupcake' },
+      { id: 'chocolate', name: 'chocolate cupcake', price: 15, category: 'cupcake' },
+      { id: 'buttercotch', name: 'buttercotch cupcake', price: 15, category: 'cupcake' },
+      { id: 'caramel', name: 'caramel cupcake', price: 15, category: 'cupcake' },
+      { id: 'brownie', name: 'brownie cupcake', price: 15, category: 'cupcake' },
+      { id: 'lava', name: 'lava cupcake', price: 20, category: 'cupcake' },
+      { id: 'kitkat', name: 'kitkat cupcake', price: 20, category: 'cupcake' },
+      { id: 'nuts', name: 'nuts cupcake', price: 20, category: 'cupcake' },
+      { id: 'healthy', name: 'healthy cupcake', price: 20, category: 'cupcake' },
+      { id: 'ragi', name: 'ragi cupcake', price: 20, category: 'cupcake' },
+      { id: 'blueberry', name: 'blueberry cupcake', price: 10, category: 'cupcake' },
+      { id: 'banana', name: 'banana cupcake', price: 10, category: 'cupcake' },
+      { id: 'peanut butter', name: 'peanut butter cupcake', price: 10, category: 'cupcake' },
+      { id: 'choco chip', name: 'Chocolate Chip Cookies', price: 10, category: 'cupcake' },
+      { id: 'cinnamon', name: 'cinnamon cupcake', price: 10, category: 'cupcake' },
+      { id: 'coffee toffee', name: 'coffee toffee cupcake', price: 10, category: 'cupcake' },
+      { id: 'almond raspberry', name: 'almond raspberry cupcake', price: 15, category: 'cupcake' },
+      { id: 'rose milk', name:'rose milk cupcake', price: 10, category: 'cupcake' },
+      { id: 'pista', name: 'pista cupcake', price: 10, category: 'cupcake' },
+
+      //millet biscuits
+      { id: 'murungai', name: 'murungai biscuits', price: 70, category: 'millet' },
+      { id: 'thinai', name: 'thinai biscuits', price: 70, category: 'millet' },
+      { id: 'vallarai keerai', name: 'vallarai keerai biscuits', price: 70, category: 'millet' },
+      { id: 'kambu', name: 'kambu biscuits', price: 70, category: 'millet' },
+      { id: 'sathumavu', name: 'sathumavu biscuits', price: 70, category: 'millet' },
+      { id: 'ragi', name: 'ragi biscuits', price: 70, category: 'millet' },
+      { id: 'atta', name: 'atta biscuits', price: 70, category: 'millet' },
+      
+      //cookies biscuits
+      { id: 'almond', name: 'almond cookies', price: 80, category: 'cookies' },
+      { id: 'dates', name: 'dates cookies', price: 80, category: 'cookies' },
+      { id: 'coconut chocolate', name: 'coconut chocolate cookies', price: 70, category: 'cookies' },
+      { id: 'almond butter', name: 'almond butter cookies', price: 90, category: 'cookies' },
+      { id: 'coconut lemon', name: 'coconut lemon cookies', price: 80, category: 'cookies' },
+      { id: 'glutenfree chocolate chunk', name: 'glutenfree chocolate chunk cookies', price: 90, category: 'cookies' },
+      { id: 'peanut butter', name: 'peanut butter cookies', price: 70, category: 'cookies' },
+      { id: 'chickpea', name: 'chickpea cookies', price: 60, category: 'cookies' },
+      { id: 'keto chocolate', name: 'keto chocolate cookies', price: 60, category: 'cookies' },
+      { id: 'cinnamon butter', name: 'cinnamon butter cookies', price: 80, category: 'cookies' },
+      { id: 'matcha tea', name: 'matcha tea cookies', price: 80, category: 'cookies' },
+      { id: 'turmeric ginger', name: 'turmeric ginger cookies', price: 70, category: 'cookies' },
+      { id: 'goji berry', name: 'goji berry cookies', price: 70, category: 'cookies' },
+      { id: 'cacao', name: 'cacao cookies', price: 80, category: 'cookies' },
+      { id: 'hibiscus', name: 'hibiscus cookies', price: 80, category: 'cookies' },
+      { id: 'ghee', name: 'ghee cookies', price: 80, category: 'cookies' },
+      { id: 'atta', name: 'atta cookies', price: 80, category: 'cookies' },
+      { id: 'mini kesar pista', name: 'mini kesar pista cookies', price: 90, category: 'cookies' },
+      { id: 'brown butter choco chip', name: 'brown butter choco chip cookies', price: 80, category: 'cookies' },
+      { id: 'ragi', name: 'ragi cookies', price: 80, category: 'cookies' },
+    ];
+
+    const cartKey = 'magizhiniCart_v1';
+
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(cartKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(toast._timer);
+      toast._timer = window.setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1800);
+    }
+
+    function renderCategoryTabs(activeCategory) {
+      const tabs = document.getElementById('categoryTabs');
+      tabs.innerHTML = categories
+        .map((cat) => {
+          const isActive = cat.id === activeCategory ? 'active' : '';
+          return `<button class="tab ${isActive}" type="button" data-category="${cat.id}">${cat.label}</button>`;
+        })
+        .join('');
+
+      tabs.querySelectorAll('button[data-category]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const category = button.dataset.category;
+          setActiveCategory(category);
+        });
+      });
+    }
+
+    function renderMenu(category = 'health') {
+      const container = document.getElementById('menuGrid');
+      const cart = getCart();
+      const visibleItems = products.filter((product) => product.category === category);
+
+      if (!visibleItems.length) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--muted);">No items found for this category.</p>`;
+        return;
+      }
+
+      container.innerHTML = visibleItems
+        .map((product) => {
+          const quantity = (cart[product.id] && cart[product.id].quantity) || 1;
+          return `
+            <article class="menu-card" data-product-id="${product.id}">
+              <h2>${product.name}</h2>
+              <div class="price">₹ ${product.price}</div>
+              <div class="meta">
+                <div class="quantity" aria-label="Quantity selector">
+                  <button type="button" data-action="decrease" aria-label="Decrease quantity">−</button>
+                  <span aria-live="polite">${quantity}</span>
+                  <button type="button" data-action="increase" aria-label="Increase quantity">＋</button>
+                </div>
+                <button class="add-btn" type="button" data-action="add">Add to cart</button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.menu-card').forEach((card) => {
+        const productId = card.dataset.productId;
+        const quantitySpan = card.querySelector('.quantity span');
+
+        card.addEventListener('click', (event) => {
+          const action = event.target.closest('button')?.dataset.action;
+          if (!action) return;
+
+          let quantity = Number(quantitySpan.textContent);
+          if (action === 'increase') {
+            quantity = Math.min(99, quantity + 1);
+            quantitySpan.textContent = quantity;
+          }
+          if (action === 'decrease') {
+            quantity = Math.max(1, quantity - 1);
+            quantitySpan.textContent = quantity;
+          }
+
+          if (action === 'add') {
+            const existingCart = getCart();
+            const product = products.find((p) => p.id === productId);
+            if (!product) return;
+            const current = existingCart[productId] || { ...product, quantity: 0 };
+            current.quantity = quantity;
+            existingCart[productId] = current;
+            saveCart(existingCart);
+            showToast(`${product.name} (x${quantity}) added to cart`);
+          }
+        });
+      });
+    }
+
+    function setActiveCategory(category) {
+      renderCategoryTabs(category);
+      renderMenu(category);
+    }
+
+    setActiveCategory('health');
+  </script>
+</body>
+</html>
